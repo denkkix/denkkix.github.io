@@ -1,0 +1,38 @@
+{
+  "name": "loja-3d",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc",
+    "build": "tsc && vite build",
+    "build:single": "tsc && vite build --mode single",
+    "preview": "vite preview",
+    "sync:functions": "node scripts/sync-functions.mjs",
+    "check:functions": "node scripts/sync-functions.mjs --check",
+    "test:functions": "cd supabase/functions/_shared/tests && deno test --allow-all",
+    "test:sql": "node supabase/tests/rls.test.mjs",
+    "seed:sql": "tsx scripts/generate-seed.ts"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

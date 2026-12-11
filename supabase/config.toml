@@ -1,0 +1,29 @@
+# Configuração do projeto Supabase (CLI). Valores locais; em produção, as
+# URLs do site ficam em Authentication > URL Configuration no painel.
+project_id = "loja-3d"
+
+[api]
+port = 54321
+schemas = ["public", "storage"]
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+enable_signup = false # só administradores criados no painel entram
+
+[functions.create-payment]
+verify_jwt = true
+
+[functions.quote-shipping]
+verify_jwt = true
+
+[functions.order-status]
+verify_jwt = true
+
+# O Mercado Pago não envia JWT do Supabase: a proteção é a assinatura x-signature.
+[functions.mp-webhook]
+verify_jwt = false
